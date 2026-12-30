@@ -157,7 +157,60 @@ WHERE disponible = TRUE;
 
 -- 19. Afficher le nombre de livres pour chaque catégorie
 
+SELECT categorie_id, COUNT(id) AS nombre_livres
+FROM livres
+GROUP BY categorie_id
+HAVING COUNT(id) > 2;
+--20
 SELECT categorie_id, COUNT(*) AS nmbr_par_categorie
 FROM livres
 GROUP BY categorie_id;
+--21
+SELECT livres.titre, categorie.nom
+FROM livres
+JOIN categorie
+ON livres.categorie_id = categorie.categorie_id;
 
+--22
+SELECT livres.titre, categorie.nom
+FROM livres
+JOIN categorie
+ON livres.categorie_id = categorie.categorie_id
+where categorie.nom = "informatique";
+
+--23
+SELECT livres.titre, categorie.nom
+FROM livres
+JOIN categorie
+ON livres.categorie_id = categorie.categorie_id
+where disponible = True;
+--24
+SELECT livres.titre, livres.auteur, categorie.nom
+FROM livres
+JOIN categorie
+ON livres.categorie_id = categorie.categorie_id
+WHERE annee_publication > 2020;
+--25
+SELECT categorie.nom AS categorie,
+       COUNT(livres.id) AS nombre_livres
+FROM categorie
+JOIN livres
+ON livres.categorie_id = categorie.categorie_id
+GROUP BY categorie.nom;
+--26
+SELECT categorie.nom AS categorie,
+       COUNT(livres.id) AS nombre_livres
+FROM categorie
+JOIN livres
+ON livres.categorie_id = categorie.categorie_id
+GROUP BY categorie.nom
+HAVING COUNT(livres.id) > 2;
+
+--27
+SELECT categorie.nom AS categorie,
+       COUNT(livres.id) AS nombre_livres
+FROM categorie
+LEFT JOIN livres
+ON livres.categorie_id = categorie.categorie_id
+GROUP BY categorie.nom
+HAVING COUNT(livres.id) = 0;
